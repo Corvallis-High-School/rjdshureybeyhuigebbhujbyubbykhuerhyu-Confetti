@@ -33,6 +33,13 @@ public class Confetti {
         size = s;
     }
 
+    public float getX() {
+        return x;
+    }
+    public float getY(){
+        return y;
+    }
+
     // TODO: Add a fall() method that moves this piece down the screen
 
 } // end Confetti class

@@ -36,7 +36,7 @@ public class MySketch extends ProcessingSketch {
     public void drawConfetti(Confetti c) {
         noStroke();
         fill(255);
-        rect(400, 80, c.getSize(), c.getSize());
+        rect(c.getX(), c.getY(), c.getSize(), c.getSize());
     } // end drawConfetti method
 
     // Click to give the piece a new random size (uses the setter)
@@ -72,19 +72,19 @@ public class MySketch extends ProcessingSketch {
         fill(20, 100, 200);
         quad(20, 320, 220, 360, 220, 430, 20, 400);
         fill(255);
-        text("TIMES SQUARE", 120, 380);
+        text("CLOCKS CIRCLE", 120, 380);
 
         fill(50, 200, 100);
         quad(20, 450, 220, 480, 220, 550, 20, 520);
         fill(255);
-        text("VISIBLE JAVA", 120, 500);
+        text("REAL COFFEE", 120, 500);
 
         // RIGHT SIDE BILLBOARDS
         fill(200, 20, 150);
         quad(580, 240, 780, 180, 780, 270, 580, 310);
         fill(255);
         text("BIGGEST", 680, 240);
-        text("PARTY!", 680, 265);
+        text("LAG!", 680, 265);
 
         fill(100, 20, 180);
         quad(580, 360, 780, 320, 780, 400, 580, 430);
