@@ -3,7 +3,9 @@ package edu.corvallis.processing;
 public class Confetti {
     // Instance variable: every Confetti object gets its own size
     private int size;
-    private int speed;
+    private int coloR;
+    private int coloG;
+    private int coloB;
     private int x;
     private int y;
 
@@ -16,6 +18,10 @@ public class Confetti {
     // No parameters: the piece picks its own random size (3 to 15)
     public Confetti() {
         size = (int)(Math.random()*13+3);
+        x = (int)(Math.random()*800);
+        coloR=(int)(Math.random()*226+30);
+        coloG=(int)(Math.random()*226+30);
+        coloB=(int)(Math.random()*226+30);
     }
 
     // Overloaded constructor: the caller chooses the size
@@ -40,6 +46,27 @@ public class Confetti {
         return y;
     }
 
-    // TODO: Add a fall() method that moves this piece down the screen
+    public void fall(){
+        if (Math.random()>0.5) {
+            y++;
+            
+        } else {
+            if (Math.random()>0.5) {
+                x--;
+            } else {
+                x++;
+            }
 
+        }
+    }
+
+    public int getcoloR() {
+        return coloR;
+    }
+    public int getcoloG() {
+        return coloG;
+    }
+    public int getcoloB() {
+        return coloB;
+    }
 } // end Confetti class

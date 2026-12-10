@@ -1,9 +1,12 @@
 package edu.corvallis.processing;
 
-public class MySketch extends ProcessingSketch {
+import java.util.ArrayList;
 
+public class MySketch extends ProcessingSketch {
+    private boolean lastmouse;
+    private double max;
     // One Confetti object
-    Confetti piece;
+    ArrayList<Confetti> pieces = new ArrayList<>();
 
     @Override
     public void settings() {
@@ -13,20 +16,43 @@ public class MySketch extends ProcessingSketch {
     @Override
     public void setup() {
         textAlign(CENTER, CENTER);
-
-        piece = new Confetti();
+        pieces.add(new Confetti());
     }
 
     @Override
     public void draw() {
-       background(10, 15, 35);
+        
+        if (mousePressed) {
+            if (lastmouse==false) {
+                lastmouse=true;
+                max=1;
+            }else{
+                max*=1.01;
+                System.out.println(max);
+            }
+        }else{
+            if (lastmouse) {
+                int random = (int)(Math.random()*(max-1)+1);
+                for (int i = 0; i < random; i++) {
+                    pieces.add(new Confetti());
+                }
+                System.out.println("\nConfetti: "+pieces.size());
+                lastmouse=false;
+            }
+        }
+        background(10, 15, 35);
 
         // Draw from back to front for proper layering
         drawSideBuildings();
         drawBillboards();
         drawCenterBuilding();
-
-        drawConfetti(piece);
+        for (int i=0;i<pieces.size();i++) {
+            if(pieces.get(i).getY()>625){
+            pieces.remove(pieces.get(i));
+            i-=1;        
+        }else{
+            drawConfetti(pieces.get(i));
+        }}
     }
 
     //Custom Functions 
@@ -34,15 +60,17 @@ public class MySketch extends ProcessingSketch {
     // For now, every piece sits at the same spot and is white.
     // TODO: Once Confetti knows its own x, y, and color, use its getters here.
     public void drawConfetti(Confetti c) {
+        c.fall();
+        
         noStroke();
-        fill(255);
+        fill(c.getcoloR(),c.getcoloG(),c.getcoloB());
         rect(c.getX(), c.getY(), c.getSize(), c.getSize());
+        
     } // end drawConfetti method
 
     // Click to give the piece a new random size (uses the setter)
     public void mousePressed() {
-        int s = (int)(Math.random()*13+3);
-        piece.setSize(s);
+        
     } // end mousePressed method
 
 
@@ -67,7 +95,7 @@ public class MySketch extends ProcessingSketch {
         fill(255, 100, 20);
         quad(20, 180, 220, 240, 220, 310, 20, 270);
         fill(255);
-        text("BROADWAY", 120, 260);
+        text("THINDIRECTION", 120, 260);
 
         fill(20, 100, 200);
         quad(20, 320, 220, 360, 220, 430, 20, 400);
